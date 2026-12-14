@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+*.macro.json
+*.mouse
+hotkeys.json
+*.tmp
+*.suo
+*.pubxml
+.env
+.env.*
