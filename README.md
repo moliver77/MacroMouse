@@ -2,6 +2,20 @@
 
 A compact, always-on-top Windows click recorder. A second launch restores the running window in the same Windows session.
 
+## Standalone Windows x64 app
+
+Download [MacroMouse.exe](dist/MacroMouse.exe) and run it on Windows x64. The executable includes .NET and needs no companion files.
+
+To rebuild the compressed, untrimmed executable with the .NET 10 SDK, run these commands from the repository root. The checked-in build used SDK 10.0.301.
+
+~~~powershell
+dotnet publish MacroMouse.csproj -c Release -r win-x64 --self-contained true -o bin\Standalone -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -p:DebugType=None -p:DebugSymbols=false -p:UseSharedCompilation=false -p:EnableCompressionInSingleFile=true
+if ($LASTEXITCODE -ne 0) { throw "Publish failed" }
+$test = Start-Process -FilePath .\bin\Standalone\MacroMouse.exe -ArgumentList '--test' -WindowStyle Hidden -PassThru -Wait
+if ($test.ExitCode -ne 0) { throw "Tests failed with exit code $($test.ExitCode)" }
+Copy-Item .\bin\Standalone\MacroMouse.exe .\dist\MacroMouse.exe
+~~~
+
 ## Record and play
 
 - Toggle Record with **Ctrl+R**. MacroMouse captures button presses and releases, absolute screen positions and elapsed time between events. It skips pointer paths and clicks on its controls.
